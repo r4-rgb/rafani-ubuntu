@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafani Atharyan | Full Stack Developer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero h2 {
+            font-size: 50px;
+        }
+
+        .hero span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            color: #94a3b8;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            background: #38bdf8;
+            color: black;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* SECTION */
+        section {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px;
+            display: inline-block;
+            width: 250px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: #334155;
+        }
+
+        /* ANIMATION */
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            background: #020617;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h1>Rafani</h1>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skill">Skill</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <h2>Halo, Saya <span>Rafani Atharyan</span></h2>
+        <p>Full Stack Developer</p>
+        <button class="btn" onclick="scrollToSection('about')">Lihat Profil</button>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="fade">
+        <h2>Tentang Saya</h2>
+        <p style="margin-top:10px; color:#94a3b8;">
+            Saya adalah seorang Full Stack Developer yang fokus pada pembuatan website modern,
+            cepat, dan responsif.
+        </p>
+    </section>
+
+    <!-- SKILL -->
+    <section id="skill" class="fade">
+        <h2>Skill</h2>
+        <div class="card">HTML</div>
+        <div class="card">CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">React</div>
+        <div class="card">Node.js</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade">
+        <h2>Contact</h2>
+        <p>Email: rafani@email.com</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Rafani Atharyan | Full Stack Developer
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Animasi scroll
+        const fades = document.querySelectorAll('.fade');
+
+        window.addEventListener('scroll', () => {
+            fades.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    el.classList.add('show');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
